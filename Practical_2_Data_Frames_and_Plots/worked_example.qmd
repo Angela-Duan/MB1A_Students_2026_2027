@@ -70,4 +70,22 @@ bird_migration_exc <- bird_migration_selected |>
   filter(Site != "Spain")
 gt(bird_migration_exc)
 ```
+Summary data frame for median values of latitude and longitude
+```{r}
+bird_migration_grouped <- bird_migration_exc |> group_by(Site)
+
+bird_migration_summary <- bird_migration_grouped|>
+  summarize(
+    Stopover_Latitude = median(Stopover_Latitude, na.rm=TRUE),
+    Stopover_Longitude = median(Stopover_Longitude, na.rm=TRUE),
+    Iberian_Latitude = median(Iberian_Latitude, na.rm=TRUE),
+    Iberian_Longitude = median(Iberian_Longitude, na.rm=TRUE),
+    Westmost_Latitude = median(Westmost_Latitude, na.rm=TRUE),
+    Westmost_Longitude = median(Westmost_Longitude, na.rm=TRUE),
+    Winter_Latitude = median(Winter_Latitude, na.rm=TRUE),
+    Winter_Longitude = median(Winter_Longitude, na.rm=TRUE)
+  )
+
+gt(bird_migration_summary)
+```
 
